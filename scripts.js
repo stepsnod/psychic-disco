@@ -13,8 +13,8 @@
      2. #launchForm       — Quick Start: session intake ($100 intro)
 
    Calendly URLs (live):
-     - https://calendly.com/empowerxstudio/plan?primary_color=00c6ff
-     - https://calendly.com/empowerxstudio/2hr-intro-launch?primary_color=00c6ff
+     - https://calendly.com/thestudiosf/plan?text_color=004655&primary_color=00c6ff
+     - https://calendly.com/thestudiosf/2hr-intro-launch?text_color=004655&primary_color=00c6ff
 
    ═══════════════════════════════════════════════════════════════ */
 
@@ -30,8 +30,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // Calendly URLs per flow
   var CALENDLY_URLS = {
-    walkthrough: 'https://calendly.com/empowerxstudio/plan?primary_color=00c6ff',
-    launch: 'https://calendly.com/empowerxstudio/2hr-intro-launch?primary_color=00c6ff'
+    walkthrough: 'https://calendly.com/thestudiosf/plan?text_color=004655&primary_color=00c6ff',
+    launch: 'https://calendly.com/thestudiosf/2hr-intro-launch?text_color=004655&primary_color=00c6ff'
   };
 
   // DOM refs — steps
@@ -1094,16 +1094,12 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     var encodedBody = new URLSearchParams(fd).toString();
-    console.log('[Netlify Forms] Submitting:', formEl.getAttribute('name'), '| body preview:', encodedBody.slice(0, 120));
 
     // ── POST to Netlify ─────────────────────────────────────────────────────
     return fetch('/', {
       method:  'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body:    encodedBody
-    }).then(function (res) {
-      console.log('[Netlify Forms] Response status:', res.status, res.url);
-      return res;
     });
   }
 
@@ -1251,8 +1247,8 @@ document.addEventListener('DOMContentLoaded', function () {
     "audio/Perfect Days (won't last) (demo) - Demian Ibarra - 05 22 2025.mp3",
     'audio/Lost in my Mind - 08 14 2025.mp3',
     'audio/Rocketship - Burn Journal - 07 16 2025.mp3',
-    'audio/Cry About It - Dane Bethea - 04 15 2025.mp3',
-    'audio/Queen Snake - Dane Bethea - 03 27 2025.mp3',
+    'audio/Cry About It - Audie Bethea feat. Azaria Mendoza - 04 15 2025.mp3',
+    'audio/Queen Snake - Audie Bethea feat. Lizzie Waters - 03 27 2025.mp3',
     'audio/Crazy for You - 01 13 2025.mp3',
     'audio/Moonlight One - 01 29 2025.mp3',
     'audio/Call me - 12 28 2024.mp3',
@@ -1267,9 +1263,9 @@ document.addEventListener('DOMContentLoaded', function () {
     'audio/Revenge (demo) - Banned Margera - 07 24 2023.mp3',
     'audio/Poetry (demo) - Marina Ilyas - 7 9 2023.mp3',
     'audio/Oh So What (demo) - Jack Frank - 06 20 2023.mp3',
-    'audio/Graveyard Dance (acoustic demo) - Jake Pepp - 03 28 2023.mp3',
-    "audio/Waited Too Long (demo) - Joseph Anthony Ca\u00f1as - 03 22 2023.mp3",
-    'audio/No Words - feat. Gordon Ramos - 02 25 2023.mp3',
+    'audio/Graveyard Dance (nylon demo) - Jake Pepp - 03 28 2023.mp3',
+    'audio/Waited Too Long (demo) - Joseph Anthony Canas - 03 22 2023.mp3',
+    'audio/Shorty Sax - feat. Gordon Ramos - 02 25 2023.mp3',
     'audio/About u (demo) - 05 02 2022.mp3',
     'audio/Underwater (Stay with Me) - 04 26 2022.mp3',
     'audio/Three Minutes - 03 03 2022.mp3'
@@ -1426,8 +1422,8 @@ document.addEventListener('DOMContentLoaded', function () {
       // Mini-player progress line
       var miniPF = document.getElementById('miniProgressFill');
       if (miniPF) miniPF.style.width = pct + '%';
-      // Count a play after 15 s of listening
-      if (!spPlayCounted && spAudio.currentTime >= 15) {
+      // Count a play after 5 s of listening
+      if (!spPlayCounted && spAudio.currentTime >= 5) {
         spPlayCounted = true;
         spSaveCount(spIdx);
         spUpdatePlaysUI(spIdx);

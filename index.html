@@ -198,10 +198,7 @@
 <a href="#faq">FAQ</a>
 </nav>
 <div class="topactions">
-<a class="btn btn-primary" href="#quick-start" style="margin-right:12px;">Get Started</a>
-<button aria-checked="false" aria-label="Toggle theme" class="btn btn-outline btn-icon" id="themeToggleDesktop" role="switch" title="Toggle theme" type="button">
-<span aria-hidden="true">☾</span>
-</button>
+<a class="btn btn-primary" href="#quick-start">Get Started</a>
 </div>
 </div>
 </header>
@@ -235,10 +232,6 @@
 <li><a href="#noise">Studio Policies</a></li>
 <li><a href="#deposit">Deposit &amp; Cancellation</a></li>
 </ul>
-<div class="toggle-row">
-<span class="toggle-label">Theme</span>
-<button aria-checked="false" aria-label="Toggle theme" class="switch" id="themeToggle" role="switch"></button>
-</div>
 </div>
 <div class="sidebar-bottom">
 <div class="cta-stack">
@@ -246,7 +239,7 @@
 </div>
 </div>
 </aside>
-<!-- MOBILE THEME FAB -->
+<!-- THEME FAB (floating toggle) -->
 <div aria-hidden="false" class="theme-fab" id="themeFabWrap">
 <button aria-checked="false" aria-label="Switch to light mode" class="theme-fab-btn" id="themeFab" role="switch" type="button">
 <span aria-hidden="true" class="theme-fab-icon">☾</span>
@@ -414,7 +407,7 @@
 <!-- Launch Intro Form -->
 <form action="/" class="intake-form" data-netlify="true" id="launchForm" method="POST" name="launch-intro-intake" data-netlify-honeypot="bot-field" style="display:none; max-width:700px; margin:0 auto; background:rgba(255,255,255,0.05); backdrop-filter:blur(20px); border:none; border-radius:24px; padding:48px 40px;">
 <input name="form-name" type="hidden" value="launch-intro-intake"/>
-<p class="hidden"><label>Don't fill this out: <input name="bot-field"/></label></p>
+<p class="hidden"><label>Don’t fill this out: <input name="bot-field"/></label></p>
 <div aria-atomic="true" aria-live="polite" class="form-status"></div>
 <div style="margin-bottom:24px;">
 <button class="intake-back-btn back-btn" type="button">← Back</button>
@@ -440,40 +433,45 @@
 </div>
 </div>
 <div>
-<label style="display:block; font-size:14px; font-weight:600; color:var(--text); margin-bottom:8px;">What are you working on? *</label>
-<textarea name="project" placeholder="Tell me about your project or what you're working on..." required="" rows="3" style="width:100%; padding:14px 18px; background:var(--field-bg); border:2px solid var(--border); border-radius:12px; color:var(--text); font-size:15px; transition:all 0.2s; resize:vertical; box-sizing:border-box; font-family:inherit;"></textarea>
+<label style="display:block; font-size:14px; font-weight:600; color:var(--text); margin-bottom:8px;">What brings you here?</label>
+<textarea name="project" placeholder="What’s your project, your vision, your vibe?" rows="3" style="width:100%; padding:14px 18px; background:var(--field-bg); border:2px solid var(--border); border-radius:12px; color:var(--text); font-size:15px; transition:all 0.2s; resize:vertical; box-sizing:border-box; font-family:inherit;"></textarea>
 </div>
 <div>
-<label style="display:block; font-size:14px; font-weight:600; color:var(--text); margin-bottom:8px;">Have you recorded before?</label>
-<select name="experience" style="width:100%; padding:14px 18px; background:var(--field-bg); border:2px solid var(--border); border-radius:12px; color:var(--text); font-size:15px; transition:all 0.2s; box-sizing:border-box; cursor:pointer;">
-<option value="">Select one...</option>
-<option value="yes">Yes</option>
-<option value="no">No</option>
-<option value="some">Some experience</option>
-<option value="experienced">Well experienced</option>
-</select>
+<label style="display:block; font-size:14px; font-weight:600; color:var(--text); margin-bottom:8px;">What would you like to leave with?</label>
+<textarea name="leave_with" placeholder="A rough demo? Polished vocals? A full track? Just an idea of what’s possible?" rows="2" style="width:100%; padding:14px 18px; background:var(--field-bg); border:2px solid var(--border); border-radius:12px; color:var(--text); font-size:15px; transition:all 0.2s; resize:vertical; box-sizing:border-box; font-family:inherit;"></textarea>
 </div>
 <div>
-<label style="display:block; font-size:14px; font-weight:600; color:var(--text); margin-bottom:8px;">Anything else I should know?</label>
-<textarea name="goal" placeholder="Goals, references, questions - anything helps." rows="2" style="width:100%; padding:14px 18px; background:var(--field-bg); border:2px solid var(--border); border-radius:12px; color:var(--text); font-size:15px; transition:all 0.2s; resize:vertical; box-sizing:border-box; font-family:inherit;"></textarea>
+<label style="display:block; font-size:14px; font-weight:600; color:var(--text); margin-bottom:8px;">Any specific goals?</label>
+<textarea name="goals" placeholder="References, deadlines, ideas you want to try - anything helps." rows="2" style="width:100%; padding:14px 18px; background:var(--field-bg); border:2px solid var(--border); border-radius:12px; color:var(--text); font-size:15px; transition:all 0.2s; resize:vertical; box-sizing:border-box; font-family:inherit;"></textarea>
 </div>
 <div>
-<label style="display:block; font-size:14px; font-weight:600; color:var(--text); margin-bottom:8px;">Estimated budget</label>
+<label style="display:block; font-size:14px; font-weight:600; color:var(--text); margin-bottom:8px;">Budget range ($)</label>
 <select name="budget" style="width:100%; padding:14px 18px; background:var(--field-bg); border:2px solid var(--border); border-radius:12px; color:var(--text); font-size:15px; transition:all 0.2s; box-sizing:border-box; cursor:pointer;">
-<option value="">Optional</option>
+<option value="">Select one...</option>
 <option value="100-300">$100 - $300</option>
 <option value="300-600">$300 - $600</option>
 <option value="600-1200">$600 - $1,200</option>
 <option value="1200+">$1,200+</option>
+<option value="not-sure">Not sure yet</option>
 </select>
 </div>
-<div>
-<label style="display:block; font-size:14px; font-weight:600; color:var(--text); margin-bottom:8px;">Need help getting to the studio?</label>
-<select name="travel" style="width:100%; padding:14px 18px; background:var(--field-bg); border:2px solid var(--border); border-radius:12px; color:var(--text); font-size:15px; transition:all 0.2s; box-sizing:border-box; cursor:pointer;">
-<option value="">Select one...</option>
-<option value="yes">Yes</option>
-<option value="no">No</option>
-</select>
+<div style="display:grid; gap:14px; padding:20px 0 0;">
+<label style="display:flex; align-items:center; gap:10px; font-size:14px; color:var(--text); cursor:pointer;">
+<input name="coffee" type="checkbox" style="width:18px; height:18px; flex-shrink:0; accent-color:var(--accent); cursor:pointer;"/>
+<span>Request espresso or pour-over coffee preparation</span>
+</label>
+<label style="display:flex; align-items:center; gap:10px; font-size:14px; color:var(--text); cursor:pointer;">
+<input name="amenities" type="checkbox" style="width:18px; height:18px; flex-shrink:0; accent-color:var(--accent); cursor:pointer;"/>
+<span>Request minifridge / microwave use</span>
+</label>
+<label style="display:flex; align-items:center; gap:10px; font-size:14px; color:var(--text); cursor:pointer;">
+<input name="photo" type="checkbox" style="width:18px; height:18px; flex-shrink:0; accent-color:var(--accent); cursor:pointer;"/>
+<span>Interested in session photos?</span>
+</label>
+<label style="display:flex; align-items:center; gap:10px; font-size:14px; color:var(--text); cursor:pointer;">
+<input name="ride" type="checkbox" style="width:18px; height:18px; flex-shrink:0; accent-color:var(--accent); cursor:pointer;"/>
+<span>Request a ride (local pickup only · case by case · added fee)</span>
+</label>
 </div>
 <div class="terms-row" style="display:flex; align-items:flex-start; gap:10px; margin-top:8px;">
 <input name="terms" required="" style="width:18px; height:18px; margin-top:2px; flex-shrink:0; accent-color:var(--accent); cursor:pointer;" type="checkbox"/>
